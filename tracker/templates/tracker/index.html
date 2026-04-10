@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title>Crypto Arbitrage Bot</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #0b0e11; color: #eaecef; }
+        .card { background-color: #1e2329; border: 1px solid #333; color: white; }
+        .profit-text { color: #02c076; font-weight: bold; }
+        .update-btn { background-color: #f0b90b; color: #000; border: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <h2 class="fw-bold">⚡ Crypto Arbitrage Tracker</h2>
+        <a href="{% url 'check_market' %}" class="btn update-btn px-4">Bazarı Yoxla</a>
+    </div>
+
+    <div class="row">
+        {% for opp in opportunities %}
+        <div class="col-md-6 mb-4">
+            <div class="card p-4">
+                <div class="d-flex justify-content-between">
+                    <h4>{{ opp.symbol }}</h4>
+                    <span class="profit-text">+{{ opp.profit_percentage }}%</span>
+                </div>
+                <hr>
+                <div class="row text-center">
+                    <div class="col-5">
+                        <small class="text-muted d-block">Alış ({{ opp.exchange_buy }})</small>
+                        <span class="fs-5">${{ opp.buy_price }}</span>
+                    </div>
+                    <div class="col-2 d-flex align-items-center justify-content-center">
+                        ➡️
+                    </div>
+                    <div class="col-5">
+                        <small class="text-muted d-block">Satış ({{ opp.exchange_sell }})</small>
+                        <span class="fs-5">${{ opp.sell_price }}</span>
+                    </div>
+                </div>
+                <div class="mt-3 small text-muted text-end">
+                    Son yenilənmə: {{ opp.updated_at|time:"H:i:s" }}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="text-center w-100 py-5">
+            <p class="text-muted">Heç bir fürsət tapılmadı. Zəhmət olmasa "Bazarı Yoxla" düyməsini sıxın.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>
